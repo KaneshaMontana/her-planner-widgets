@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spinning Heart</title>
+<style>
+  :root {
+    /* Recolour the heart here */
+    --heart: #e5679b;
+    --glow: rgba(229, 103, 155, 0.35);
+  }
+  * { margin: 0; padding: 0; }
+  html, body { background: transparent; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; }
+  .scene { perspective: 500px; }
+  .heart {
+    width: 64px; height: 58px; position: relative;
+    transform-style: preserve-3d;
+    animation: spin 6s linear infinite;
+    filter: drop-shadow(0 4px 14px var(--glow));
+  }
+  .heart::before, .heart::after {
+    content: ''; position: absolute;
+    width: 34px; height: 54px; bottom: 0;
+    background: var(--heart); border-radius: 34px 34px 0 0;
+  }
+  .heart::before { left: 30px; transform: rotate(-45deg); transform-origin: 0 100%; }
+  .heart::after  { left: 0;    transform: rotate(45deg);  transform-origin: 100% 100%; }
+  @keyframes spin { to { transform: rotateY(360deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .heart { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="scene"><div class="heart"></div></div>
+</body>
+</html>

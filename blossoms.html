@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cherry Blossoms</title>
+<style>
+  :root {
+    /* Recolour the petals here */
+    --petal-1: #f9c9dd;
+    --petal-2: #f4a7c6;
+    --petal-3: #fde4ee;
+  }
+  * { margin: 0; padding: 0; }
+  html, body { background: transparent; overflow: hidden; height: 100%; }
+  .petal {
+    position: absolute; top: -30px;
+    border-radius: 60% 0 60% 0;   /* petal shape */
+    opacity: 0.9;
+    animation-name: fall, sway;
+    animation-timing-function: linear, ease-in-out;
+    animation-iteration-count: infinite, infinite;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+  }
+  @keyframes sway {
+    0%, 100% { margin-left: 0; }
+    50% { margin-left: 42px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .petal { animation: none; top: auto; bottom: 8px; opacity: 0.55; }
+  }
+</style>
+</head>
+<body>
+<script>
+  const colours = ['var(--petal-1)', 'var(--petal-2)', 'var(--petal-3)'];
+  const COUNT = 22;
+  for (let i = 0; i < COUNT; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const size = 8 + Math.random() * 10;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.background = colours[i % colours.length];
+    const fallTime = 9 + Math.random() * 9;
+    const swayTime = 2.5 + Math.random() * 3;
+    p.style.animationDuration = fallTime + 's, ' + swayTime + 's';
+    p.style.animationDelay = (Math.random() * -fallTime) + 's, 0s';
+    document.body.appendChild(p);
+  }
+</script>
+</body>
+</html>
